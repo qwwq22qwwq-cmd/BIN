@@ -205,6 +205,8 @@ sequenceDiagram
 
 這樣做讓 LLM 只負責它擅長的「語意規劃」，幾何正確性由確定性的程式保證。
 
+完整的逐步拆解見 [homeplan-ailayout-deepdive.md](homeplan-ailayout-deepdive.md)。
+
 ### 5.4 其他 AI
 
 - **照片轉 3D、AI 渲染、平面彩圖**：圖像生成類，非同步「create → status 輪詢」。圖片上傳前會壓到最長邊 3200px、檔案 3.9MB 以內。
