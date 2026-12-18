@@ -1,0 +1,16 @@
+{
+  "name": "layout-solver",
+  "version": "0.1.0",
+  "description": "Prototype floor-plan layout solver: an LLM (or a heuristic) proposes room zoning, a deterministic solver turns it into walls and doors.",
+  "type": "module",
+  "private": true,
+  "bin": { "layout-plan": "bin/plan.js" },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/plan.js examples/apt-rect.json && node bin/plan.js examples/apt-L.json"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "*"
+  }
+}
