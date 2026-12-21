@@ -207,6 +207,8 @@ sequenceDiagram
 
 完整的逐步拆解見 [homeplan-ailayout-deepdive.md](homeplan-ailayout-deepdive.md)。
 
+空間健檢、工程估價、3D 互動的借鑑整理見 [homeplan-borrowable.md](homeplan-borrowable.md)。
+
 ### 5.4 其他 AI
 
 - **照片轉 3D、AI 渲染、平面彩圖**：圖像生成類，非同步「create → status 輪詢」。圖片上傳前會壓到最長邊 3200px、檔案 3.9MB 以內。
