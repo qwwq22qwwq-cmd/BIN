@@ -47,6 +47,7 @@
 - 先做 5 個模板就夠用：`clearance`、`pairDistance`、`sizeRange`、`roomCount`、`nearNeeds`（某物件 r 公分內要有某設備）。
 - 規則存成 JSON，介面上每條規則都能開關、改數字。之後可以讓 LLM 把一段口語（「我們公司走道一律 90」）轉成規則 JSON，
   再交給同一個引擎驗證。LLM 只負責產生規則，判斷完全由確定性的程式做。
+- 原型已實作：[health-check/](../health-check/README.md)（9 個模板、25 條內建規則、使用者覆寫、Claude 寫規則）。
 - 這和我的 layout-solver 的 `check.js` 可以合流：排格局的檢查也改成規則資料，就能和健檢共用。
 
 ---

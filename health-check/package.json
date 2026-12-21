@@ -1,0 +1,14 @@
+{
+  "name": "health-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rule-template health check for 2D floor plans (research prototype)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/health.js examples/home-a.json --out out"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  }
+}

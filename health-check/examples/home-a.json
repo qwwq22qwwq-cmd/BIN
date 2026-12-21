@@ -1,0 +1,74 @@
+{
+  "name": "home-a",
+  "note": "兩房一廳一衛＋工作陽台，約 63 m²。故意放了幾個常見問題：沙發擋主臥門、床頭櫃擋門、床尾貼衣櫃、馬桶管距不對、次臥沒燈。",
+  "ceiling": 280,
+  "walls": [
+    {"id": "w-n", "a": [0, 0], "b": [900, 0], "t": 12},
+    {"id": "w-e", "a": [900, 0], "b": [900, 700], "t": 12},
+    {"id": "w-s", "a": [900, 700], "b": [0, 700], "t": 12},
+    {"id": "w-w", "a": [0, 700], "b": [0, 0], "t": 12},
+    {"id": "w-mid", "a": [0, 400], "b": [900, 400], "t": 12},
+    {"id": "w-beds", "a": [400, 400], "b": [400, 700], "t": 12},
+    {"id": "w-kit", "a": [520, 0], "b": [520, 400], "t": 12},
+    {"id": "w-wet", "a": [520, 250], "b": [900, 250], "t": 12},
+    {"id": "w-bath", "a": [760, 250], "b": [760, 400], "t": 12}
+  ],
+  "rooms": [
+    {"id": "living", "type": "living", "name": "客餐廳", "poly": [[0, 0], [520, 0], [520, 400], [0, 400]]},
+    {"id": "kitchen", "type": "kitchen", "name": "廚房", "poly": [[520, 0], [900, 0], [900, 250], [520, 250]]},
+    {"id": "bath", "type": "bath", "name": "浴室", "poly": [[520, 250], [760, 250], [760, 400], [520, 400]]},
+    {"id": "laundry", "type": "laundry", "name": "工作陽台", "poly": [[760, 250], [900, 250], [900, 400], [760, 400]]},
+    {"id": "master", "type": "master", "name": "主臥", "poly": [[0, 400], [400, 400], [400, 700], [0, 700]]},
+    {"id": "bed2", "type": "bedroom", "name": "次臥", "poly": [[400, 400], [900, 400], [900, 700], [400, 700]]}
+  ],
+  "doors": [
+    {"id": "d-entry", "a": [80, 0], "b": [170, 0], "type": "swing", "hinge": "a", "side": -1, "entry": true},
+    {"id": "d-master", "a": [300, 400], "b": [385, 400], "type": "swing", "hinge": "b", "side": -1},
+    {"id": "d-bed2", "a": [415, 400], "b": [500, 400], "type": "swing", "hinge": "a", "side": -1},
+    {"id": "d-bath", "a": [520, 300], "b": [520, 360], "type": "swing", "hinge": "a", "side": 1},
+    {"id": "d-kitchen", "a": [520, 110], "b": [520, 240], "type": "open"},
+    {"id": "d-laundry", "a": [790, 250], "b": [860, 250], "type": "slide"}
+  ],
+  "items": [
+    {"id": "sofa", "sym": "sofa", "box": [150, 304, 370, 394], "facing": "up"},
+    {"id": "coffee", "sym": "coffeeTable", "box": [205, 240, 315, 295], "facing": "up"},
+    {"id": "tv", "sym": "tvCabinet", "box": [170, 6, 350, 51], "facing": "down"},
+    {"id": "dining", "sym": "diningTable", "box": [390, 130, 510, 205], "facing": "down"},
+    {"id": "shoes", "sym": "shoeCabinet", "box": [6, 100, 46, 200], "facing": "right"},
+    {"id": "counter", "sym": "counter", "box": [600, 6, 894, 66], "facing": "down"},
+    {"id": "sink", "sym": "sink", "box": [690, 6, 770, 66], "facing": "down"},
+    {"id": "stove", "sym": "stove", "box": [790, 6, 850, 66], "facing": "down"},
+    {"id": "fridge", "sym": "fridge", "box": [527, 6, 597, 76], "facing": "down"},
+    {"id": "toilet", "sym": "toilet", "box": [684, 300, 754, 340], "facing": "left", "roughIn": 30},
+    {"id": "basin", "sym": "basin", "box": [560, 256, 620, 301], "facing": "down"},
+    {"id": "washer", "sym": "washer", "box": [834, 334, 894, 394], "facing": "left"},
+    {"id": "bed", "sym": "bed", "box": [110, 406, 290, 616], "facing": "down"},
+    {"id": "ns-l", "sym": "nightstand", "box": [65, 406, 110, 446], "facing": "down"},
+    {"id": "ns-r", "sym": "nightstand", "box": [290, 406, 335, 446], "facing": "down"},
+    {"id": "wardrobe", "sym": "wardrobe", "box": [150, 634, 350, 694], "facing": "up"},
+    {"id": "bed-single", "sym": "bedSingle", "box": [789, 406, 894, 596], "facing": "down"},
+    {"id": "desk", "sym": "desk", "box": [420, 634, 540, 694], "facing": "up"}
+  ],
+  "points": [
+    {"kind": "light", "at": [260, 200]},
+    {"kind": "power", "at": [8, 300]},
+    {"kind": "power", "at": [360, 8]},
+    {"kind": "power", "at": [500, 300]},
+    {"kind": "net", "at": [300, 8]},
+    {"kind": "light", "at": [700, 150]},
+    {"kind": "power", "at": [560, 8]},
+    {"kind": "power", "at": [730, 8]},
+    {"kind": "gas", "at": [880, 20]},
+    {"kind": "light", "at": [640, 330]},
+    {"kind": "power", "at": [640, 262]},
+    {"id": "drain-wc", "kind": "drain", "at": [714, 320]},
+    {"kind": "light", "at": [830, 300]},
+    {"kind": "water", "at": [885, 330]},
+    {"kind": "drain", "at": [885, 345]},
+    {"kind": "light", "at": [200, 550]},
+    {"kind": "power", "at": [60, 408]}
+  ],
+  "beams": [
+    {"id": "beam-m", "a": [0, 470], "b": [400, 470], "width": 40, "bottom": 245}
+  ]
+}

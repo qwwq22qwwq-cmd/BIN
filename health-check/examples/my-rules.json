@@ -1,0 +1,25 @@
+{
+  "overrides": {
+    "sofa-table": { "enabled": false },
+    "bed-side": { "params": { "min": 70 } },
+    "tv-distance": { "severity": "warn" }
+  },
+  "custom": [
+    {
+      "id": "walkway-90",
+      "template": "reach",
+      "severity": "warn",
+      "title": "走道不到 90",
+      "advice": "事務所標準：主要動線一律留 90 cm，推輪椅、搬家具都過得去。",
+      "params": { "min": 90 }
+    },
+    {
+      "id": "shoe-cabinet-depth",
+      "template": "size",
+      "severity": "info",
+      "title": "鞋櫃太淺",
+      "advice": "鞋櫃深度 35 cm 以上，男鞋和球鞋才放得進去。",
+      "params": { "target": { "syms": ["shoeCabinet"] }, "prop": "depth", "min": 35 }
+    }
+  ]
+}
