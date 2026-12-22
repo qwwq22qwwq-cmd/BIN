@@ -1,0 +1,81 @@
+{
+  "name": "reno-a",
+  "note": "老屋翻新：拆廚房牆改開放式、主臥隔出更衣室、浴室全拆重做、全室木地板＋平頂天花＋油漆、新作櫃體與水電。浴室門種類、書桌高度故意沒填。",
+  "ceiling": 280,
+  "project": { "region": "north", "grade": "standard", "management": 0.1, "tax": true },
+  "walls": [
+    {"id": "w-n", "a": [0, 0], "b": [900, 0], "t": 12},
+    {"id": "w-e", "a": [900, 0], "b": [900, 700], "t": 12},
+    {"id": "w-s", "a": [900, 700], "b": [0, 700], "t": 12},
+    {"id": "w-w", "a": [0, 700], "b": [0, 0], "t": 12},
+    {"id": "w-mid", "a": [0, 400], "b": [900, 400], "t": 12},
+    {"id": "w-beds", "a": [400, 400], "b": [400, 700], "t": 12},
+    {"id": "w-kit-n", "a": [520, 0], "b": [520, 100], "t": 12},
+    {"id": "w-kit-open", "a": [520, 100], "b": [520, 250], "t": 12, "stage": "demolish"},
+    {"id": "w-kit-s", "a": [520, 250], "b": [520, 400], "t": 12},
+    {"id": "w-wet", "a": [520, 250], "b": [900, 250], "t": 12},
+    {"id": "w-bath", "a": [760, 250], "b": [760, 400], "t": 12},
+    {"id": "w-closet", "a": [150, 400], "b": [150, 700], "t": 10, "stage": "new", "build": "lightweight"}
+  ],
+  "windows": [
+    {"id": "win-living", "a": [0, 120], "b": [0, 320], "height": 150},
+    {"id": "win-kitchen", "a": [640, 0], "b": [860, 0], "height": 100},
+    {"id": "win-master", "a": [200, 700], "b": [360, 700], "height": 150},
+    {"id": "win-bed2", "a": [600, 700], "b": [820, 700], "height": 150},
+    {"id": "win-laundry", "a": [900, 270], "b": [900, 380], "height": 120}
+  ],
+  "rooms": [
+    {"id": "living", "type": "living", "name": "客餐廳", "poly": [[0, 0], [520, 0], [520, 400], [0, 400]],
+     "floor": {"finish": "laminate"}, "ceiling": {"type": "flat", "height": 260}, "walls": {"finish": "paint"}},
+    {"id": "kitchen", "type": "kitchen", "name": "廚房", "poly": [[520, 0], [900, 0], [900, 250], [520, 250]],
+     "floor": {"finish": "tile", "demolish": true}, "ceiling": {"type": "flat", "height": 250}, "walls": {"finish": "paint"}},
+    {"id": "bath", "type": "bath", "name": "浴室", "poly": [[520, 250], [760, 250], [760, 400], [520, 400]],
+     "floor": {"finish": "tile", "demolish": true}, "walls": {"finish": "tile", "tileHeight": 240, "demolishTile": true, "waterproofHeight": 180}},
+    {"id": "laundry", "type": "laundry", "name": "工作陽台", "poly": [[760, 250], [900, 250], [900, 400], [760, 400]]},
+    {"id": "closet", "type": "closet", "name": "更衣室", "poly": [[0, 400], [150, 400], [150, 700], [0, 700]],
+     "floor": {"finish": "laminate"}, "walls": {"finish": "paint"}},
+    {"id": "master", "type": "master", "name": "主臥", "poly": [[150, 400], [400, 400], [400, 700], [150, 700]],
+     "floor": {"finish": "laminate"}, "ceiling": {"type": "flat", "height": 260}, "walls": {"finish": "paint"}},
+    {"id": "bed2", "type": "bedroom", "name": "次臥", "poly": [[400, 400], [900, 400], [900, 700], [400, 700]],
+     "floor": {"finish": "laminate"}, "ceiling": {"type": "flat", "height": 260}, "walls": {"finish": "paint"}}
+  ],
+  "doors": [
+    {"id": "d-entry", "a": [80, 0], "b": [170, 0], "entry": true},
+    {"id": "d-master", "a": [300, 400], "b": [385, 400], "stage": "replace", "spec": "wood"},
+    {"id": "d-bed2", "a": [415, 400], "b": [500, 400], "stage": "replace", "spec": "wood"},
+    {"id": "d-bath", "a": [520, 300], "b": [520, 370], "stage": "replace"},
+    {"id": "d-closet", "a": [150, 600], "b": [150, 680], "stage": "new", "spec": "slide", "type": "slide"},
+    {"id": "d-laundry", "a": [790, 250], "b": [860, 250], "type": "slide"}
+  ],
+  "items": [
+    {"id": "tv", "sym": "tvCabinet", "name": "電視櫃", "box": [170, 6, 350, 51], "facing": "down", "build": "carpentry", "height": 60},
+    {"id": "shoes", "sym": "shoeCabinet", "name": "鞋櫃", "box": [6, 100, 46, 200], "facing": "right", "build": "carpentry", "height": 210},
+    {"id": "kitchen-set", "sym": "counter", "name": "廚具", "box": [600, 6, 894, 66], "facing": "down", "build": "kitchen"},
+    {"id": "closet-sys", "sym": "wardrobe", "name": "更衣室系統櫃", "box": [6, 420, 66, 690], "facing": "right", "build": "system", "height": 240},
+    {"id": "bed2-ward", "sym": "wardrobe", "name": "次臥衣櫃", "box": [690, 634, 894, 694], "facing": "up", "build": "carpentry", "height": 240},
+    {"id": "desk", "sym": "desk", "name": "書桌", "box": [420, 634, 540, 694], "facing": "up", "build": "carpentry"},
+    {"id": "sofa", "sym": "sofa", "name": "沙發", "box": [150, 304, 370, 394], "facing": "up"},
+    {"id": "bed", "sym": "bed", "name": "床", "box": [200, 406, 380, 616], "facing": "down"}
+  ],
+  "points": [
+    {"kind": "light", "at": [260, 200], "stage": "new"},
+    {"kind": "light", "at": [130, 320], "stage": "new"},
+    {"kind": "net", "at": [300, 8], "stage": "new"},
+    {"kind": "power", "at": [360, 8], "stage": "new"},
+    {"kind": "power", "at": [8, 300]},
+    {"kind": "light", "at": [700, 150], "stage": "new"},
+    {"kind": "power", "at": [560, 8], "stage": "new"},
+    {"kind": "power220", "at": [880, 120], "stage": "new", "note": "烤箱"},
+    {"kind": "power220", "at": [700, 256], "stage": "new", "note": "暖風機"},
+    {"kind": "light", "at": [640, 330], "stage": "new"},
+    {"kind": "drain", "at": [714, 320], "stage": "move", "note": "馬桶移位"},
+    {"kind": "water", "at": [600, 262], "stage": "move"},
+    {"kind": "water", "at": [885, 330]},
+    {"kind": "light", "at": [75, 550], "stage": "new"},
+    {"kind": "light", "at": [275, 550], "stage": "new"},
+    {"kind": "power", "at": [156, 560], "stage": "new"},
+    {"kind": "light", "at": [650, 550], "stage": "new"},
+    {"kind": "power", "at": [406, 550], "stage": "new"},
+    {"kind": "power", "at": [894, 500], "stage": "new"}
+  ]
+}

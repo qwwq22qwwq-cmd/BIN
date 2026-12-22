@@ -1,0 +1,11 @@
+{
+  "name": "estimate",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Quantity takeoff and price-band estimate from a renovation floor plan (research prototype)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/estimate.js examples/reno-a.json --out out"
+  }
+}
