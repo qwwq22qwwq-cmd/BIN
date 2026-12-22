@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>reno-estimate 瀏覽器範例</title></head>
+<body>
+<!-- Serve this folder over http (ES modules do not load from file://), e.g. `npx serve ..` from estimate/, then open /examples/browser.html -->
+<p id="status">計算中…</p>
+<iframe id="report" style="width:100%;height:90vh;border:0"></iframe>
+<script type="module">
+  import { estimate, renderHTML, fmtBand } from "../src/index.js";
+  const plan = await (await fetch("./reno-a.json")).json();
+  const res = estimate(plan);
+  const status = document.getElementById("status");
+  if (!res.ok) status.textContent = res.errors.map((e) => `${e.path}：${e.message}`).join("\n");
+  else {
+    status.textContent = `總計 ${fmtBand(res.total)}，${res.priced} 項已計價，${res.unpriced.length} 項待補`;
+    document.getElementById("report").srcdoc = renderHTML(res.model, res);
+  }
+</script>
+</body></html>

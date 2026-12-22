@@ -1,4 +1,4 @@
-# estimate：從裝修平面圖算數量與價格區間（研究用原型）
+# reno-estimate：裝修估價模組（研究用原型）
 
 這是自己寫的原型，參考的是 [借鑑整理](../docs/homeplan-borrowable.md) 第二節的思路，有四個原則：
 - **報價是區間**；
@@ -8,8 +8,85 @@
 
 程式碼、工項字典和價目數字都是我自己定的。
 
-> ⚠ `examples/rates-demo.json` 的價格是**示範用**的，只為了讓原型跑得起來，不是市場行情，不能拿去報價。
+> ⚠ 內建的示範價目（`DEMO_RATES`，`src/rates-demo.js`）是**示範用**的，只為了讓原型跑得起來，不是市場行情，不能拿去報價。
 > 要實際使用，請換成自己收集的價目檔。
+
+## 當作模組使用
+
+整個估價是一個獨立的 ES module：沒有任何相依套件，`src/` 裡也沒有用到 Node 專用的 API，所以 Node（18 以上）和瀏覽器都能直接跑。
+附有 TypeScript 型別（`index.d.ts`）。
+
+### 安裝
+
+還沒發佈到 npm（`package.json` 設了 `private`，避免不小心發佈）。有三種裝法：
+
+```bash
+npm pack            # 在 estimate/ 底下執行，產生 reno-estimate-0.1.0.tgz
+```
+
+```bash
+npm install ../path/to/reno-estimate-0.1.0.tgz
+```
+
+或在同一個 repo 裡用相對路徑：`npm install ./estimate`。
+
+### 一個函式就夠
+
+```js
+import { estimate, toJSON } from "reno-estimate";
+
+const res = estimate(planDoc, {
+  rates: myRates,            // 不給就用示範價目，res.rates.demo 會是 true
+  region: "north", grade: "standard",   // 不給就用 planDoc.project 的設定
+  management: 0.1, tax: true,
+  qtyOverrides: { "paint.wall": 45 },  // 使用者手改的數量
+});
+
+if (!res.ok) {
+  // 輸入有問題時不會丟例外，而是回傳每個錯誤和它的位置
+  // [{ path: "walls[2].a", message: "要是 [x, y]" }, ...]
+  showErrors(res.errors);
+} else {
+  res.total;      // { low, high }，單位是新台幣
+  res.rows;       // 每一列：key、trade、label、qty、unit、band、status、sources
+  res.unpriced;   // 還不能計價的項目和原因
+  res.warnings;   // 不會擋計算，但值得提醒的事（例如新門沒指定種類）
+  send(toJSON(res));  // 拿掉內部的 model，可以直接 JSON 序列化傳給前端或存檔
+}
+```
+
+### 回傳值
+
+- `schemaVersion` 是結果格式的版本號。格式有不相容的變動才會加一，呼叫端可以拿來判斷。
+- 每一列的 `sources: [{ id, part, qty }]` 對應到平面圖裡的物件 id，前端用它在圖上把來源亮出來，例如接到 3D 的 highlight。
+- `status` 有三種值：
+  - `ok`：正常計價；
+  - `estimate`：經驗值；
+  - `needs_input`：缺資料，不計價，`missing` 會說缺什麼。
+
+### 其他匯出
+
+| 匯出 | 用途 |
+|---|---|
+| `validatePlan(doc)` | 只做輸入檢查，回傳 `{ ok, errors, warnings }`，適合在編輯器裡即時提示 |
+| `renderHTML(res.model, res)` | 產生單一 HTML 報告，也可以從 `reno-estimate/report` 匯入 |
+| `ITEMS`、`TRADES` | 工項字典和工種順序，用來做價目維護介面 |
+| `DEMO_RATES` | 示範價目，可以當成自己價目檔的格式範本 |
+| `ENUMS` | 各欄位允許的值 |
+| `loadModel`、`takeoff`、`loadRates`、`price` | 分步驟呼叫。例如平面圖不變、只換價目時，只要重跑 `price` |
+
+瀏覽器範例在 `examples/browser.html`。ES module 不能從 `file://` 載入，要先用任何靜態伺服器開 `estimate/` 資料夾，再打開這個頁面。
+
+## 命令列
+
+安裝後就有 `reno-estimate` 指令。在 repo 裡也可以直接執行 `node bin/estimate.js`。
+
+結束代碼：
+- `0`：正常；
+- `1`：平面圖或價目有錯；
+- `2`：指令參數有錯。
+
+`--json` 會輸出和 `toJSON(res)` 一樣的內容。
 
 ## 跑起來
 

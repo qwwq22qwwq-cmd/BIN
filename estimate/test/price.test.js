@@ -6,7 +6,8 @@ import { takeoff } from "../src/takeoff.js";
 import { loadRates, price, fmtNT } from "../src/price.js";
 import { renderHTML } from "../src/report.js";
 
-const demoRates = () => loadRates(JSON.parse(fs.readFileSync(new URL("../examples/rates-demo.json", import.meta.url))));
+import { DEMO_RATES } from "../src/rates-demo.js";
+const demoRates = () => loadRates(DEMO_RATES);
 const fake = (rows) => ({ rows: rows.map((r) => ({ sources: [], notes: [], missing: [], status: "ok", ...r })), flagged: [] });
 
 test("bands multiply by region and grade", () => {

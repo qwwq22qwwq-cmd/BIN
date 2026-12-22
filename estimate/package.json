@@ -1,9 +1,39 @@
 {
-  "name": "estimate",
+  "name": "reno-estimate",
   "version": "0.1.0",
-  "private": true,
-  "description": "Quantity takeoff and price-band estimate from a renovation floor plan (research prototype)",
+  "description": "Renovation estimate module: quantity takeoff and price bands from a floor-plan JSON, with every row traced back to its source objects",
   "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "./src/index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./report": {
+      "types": "./report.d.ts",
+      "default": "./src/report.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "reno-estimate": "./bin/estimate.js"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "index.d.ts",
+    "report.d.ts",
+    "examples/reno-a.json",
+    "examples/browser.html",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "node --test",
     "demo": "node bin/estimate.js examples/reno-a.json --out out"
