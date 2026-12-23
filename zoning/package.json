@@ -1,0 +1,12 @@
+{
+  "name": "zoning",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rooms from walls: raster room detection with door-gap bridging, zones from names / blocks / dividers, use inferred from furniture, split suggestions (research prototype)",
+  "type": "module",
+  "main": "./src/index.js",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/zone.js examples/open-plan.json --out out"
+  }
+}
