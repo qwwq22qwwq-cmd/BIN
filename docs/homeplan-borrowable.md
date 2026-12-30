@@ -100,6 +100,8 @@
 
 ## 三、3D 互動（/app/3d/，獨立的 React + three.js 小程式）
 
+> 深入拆解（場景契約、3D 推拉寫回 2D、多通道截圖、寫實出圖）見 [homeplan-3d-deepdive.md](homeplan-3d-deepdive.md)。
+
 ### 架構
 
 - 3D 是**另一個網頁**，用 iframe（`3d/?embed=1`）嵌進主程式，兩邊用 `postMessage` 溝通。
